@@ -1,0 +1,49 @@
+<div class="flex items-center justify-between mt-6">
+  <!-- Summary text -->
+  <span class="text-sm text-gray-600">
+    {{ startItem() }}-{{ endItem() }} of {{ totalItems() }} History Records
+  </span>
+
+  <!-- Page controls -->
+  <div class="flex items-center gap-1">
+    <!-- Prev -->
+    <button
+      (click)="goTo(currentPage() - 1)"
+      [disabled]="currentPage() === 1"
+      class="w-8 h-8 flex items-center justify-center rounded border border-gray-300 text-gray-500 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+      aria-label="Previous page"
+    >
+      <app-icon name="chevron-left" class="w-4 h-4" />
+    </button>
+
+    <!-- Page numbers -->
+    @for (page of visiblePages(); track $index) {
+      @if (page === '...') {
+        <span class="w-8 h-8 flex items-center justify-center text-sm text-gray-500 select-none">
+          ...
+        </span>
+      } @else {
+        <button
+          (click)="goTo(page)"
+          [class.bg-[#1a7bdc]]="page === currentPage()"
+          [class.text-white]="page === currentPage()"
+          [class.border-[#1a7bdc]]="page === currentPage()"
+          [class.font-semibold]="page === currentPage()"
+          class="w-8 h-8 flex items-center justify-center rounded border border-gray-300 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+        >
+          {{ page }}
+        </button>
+      }
+    }
+
+    <!-- Next -->
+    <button
+      (click)="goTo(currentPage() + 1)"
+      [disabled]="currentPage() === totalPages()"
+      class="w-8 h-8 flex items-center justify-center rounded border border-gray-300 text-gray-500 hover:bg-gray-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+      aria-label="Next page"
+    >
+      <app-icon name="chevron-right" class="w-4 h-4" />
+    </button>
+  </div>
+</div>

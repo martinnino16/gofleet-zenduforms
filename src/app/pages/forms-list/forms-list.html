@@ -1,0 +1,46 @@
+<div class="flex flex-col h-full p-6 max-w-5xl mx-auto w-full">
+  <!-- Page title -->
+  <h1 class="text-2xl font-bold text-gray-800 mb-5">All Forms</h1>
+
+  <!-- Search + Add new form -->
+  <div class="flex items-center justify-between mb-4">
+    <div class="relative">
+      <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+        <app-icon name="search" class="w-4 h-4 text-gray-400" />
+      </div>
+      <input
+        type="text"
+        placeholder="Search..."
+        [ngModel]="searchTerm()"
+        (ngModelChange)="onSearch($event)"
+        class="pl-9 pr-4 py-2 w-72 border border-gray-300 rounded-md text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1a7bdc] focus:border-transparent"
+      />
+    </div>
+
+    <button
+      (click)="onAddNewForm()"
+      class="flex items-center gap-2 bg-[#1a7bdc] hover:bg-[#1567be] text-white text-sm font-medium px-4 py-2 rounded-md transition-colors"
+    >
+      <app-icon name="plus" class="w-4 h-4" />
+      Add new form
+    </button>
+  </div>
+
+  <!-- Forms list — flex-1 so it fills remaining vertical space -->
+  <div class="flex flex-col flex-1 gap-2">
+    @for (form of filteredForms(); track form.id) {
+      <div (click)="onSelectForm(form.id)" class="cursor-pointer">
+        <app-form-row
+          [form]="form"
+          [isSelected]="selectedFormId() === form.id"
+          (delete)="onDeleteForm($event)"
+        />
+      </div>
+    } @empty {
+      <div class="flex flex-1 flex-col items-center justify-center text-gray-400">
+        <app-icon name="document" class="w-12 h-12 mb-3 text-gray-300" />
+        <p class="text-sm">No forms found</p>
+      </div>
+    }
+  </div>
+</div>

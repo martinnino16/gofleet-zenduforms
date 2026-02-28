@@ -1,0 +1,66 @@
+<div
+  class="flex items-center h-[80px] px-4 py-3 rounded-lg transition-all group"
+  [class]="isSelected()
+    ? 'border border-[#1a7bdc] bg-slate-100 shadow-sm'
+    : 'border border-gray-200 bg-white hover:shadow-sm'"
+>
+  <!-- Report icon -->
+  <div class="flex-shrink-0 mr-3">
+    <div class="w-8 h-8 rounded flex items-center justify-center">
+      <app-icon name="pie-chart-filled" class="w-7 h-7 text-[#1a7bdc]" />
+    </div>
+  </div>
+
+  <!-- Report name — fixed width, never shrinks -->
+  <div class="w-48 flex-shrink-0 mr-6">
+    <span class="text-sm font-semibold text-gray-800 leading-tight">{{ report().name }}</span>
+  </div>
+
+  <!-- Meta columns — each takes equal share of remaining space -->
+  <div class="flex flex-1 items-center min-w-0">
+
+    <div class="flex flex-col flex-1 gap-2 min-w-0">
+      <span class="text-xs text-gray-400">Created:</span>
+      <span class="text-sm text-gray-700">{{ report().createdAt | date: 'MMM d, y' }}</span>
+    </div>
+
+    <div class="flex flex-col flex-1 gap-2 min-w-0">
+      <span class="text-xs text-gray-400">Modified:</span>
+      <span class="text-sm text-gray-700">{{ report().modifiedAt | date: 'MMM d, y' }}</span>
+    </div>
+
+    <div class="flex flex-col flex-[2] gap-2 min-w-0">
+      <span class="text-xs text-gray-400">Owner:</span>
+      <span class="text-sm text-gray-700 truncate">{{ report().owner }}</span>
+    </div>
+
+    <div class="flex flex-col flex-[2] gap-2 min-w-0">
+      <span class="text-xs text-gray-400">Form:</span>
+      <span class="text-sm text-[#1a7bdc] font-medium truncate cursor-pointer hover:underline">
+        {{ report().formName }}
+      </span>
+    </div>
+
+  </div>
+
+  <!-- Action buttons — always reserve space to avoid layout shift -->
+  <div class="flex items-center gap-1 ml-4 flex-shrink-0 w-[72px] justify-end">
+    <button
+      (click)="onDelete($event)"
+      class="p-1.5 text-red-400 hover:text-red-600 transition-colors rounded hover:bg-red-50"
+      [class.opacity-0]="!isSelected()"
+      [class.pointer-events-none]="!isSelected()"
+      title="Delete"
+    >
+      <app-icon name="trash" class="w-4 h-4" />
+    </button>
+    <button
+      class="p-1.5 text-[#1a7bdc] hover:text-[#1567be] transition-colors rounded hover:bg-blue-50"
+      [class.opacity-0]="!isSelected()"
+      [class.pointer-events-none]="!isSelected()"
+      title="Edit"
+    >
+      <app-icon name="edit" class="w-4 h-4" />
+    </button>
+  </div>
+</div>

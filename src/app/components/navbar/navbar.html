@@ -1,0 +1,29 @@
+<nav class="bg-[#1a7bdc] flex items-center h-14 px-4 shadow-md">
+  <!-- Logo -->
+  <div class="text-white font-bold text-xl mr-6 whitespace-nowrap">ZenduForms</div>
+
+  <!-- Nav items -->
+  <div class="flex items-center flex-1">
+    @for (item of navItems; track item.route) {
+      <a
+        [routerLink]="item.route"
+        routerLinkActive="bg-[#1567be] text-white"
+        [routerLinkActiveOptions]="{ exact: false }"
+        class="flex items-center gap-1.5 px-4 h-14 text-white/90 hover:text-white hover:bg-[#1567be] text-sm font-medium transition-colors cursor-pointer"
+      >
+        <app-icon [name]="item.icon" class="w-4 h-4" />
+        <span>{{ item.label }}</span>
+      </a>
+    }
+  </div>
+
+  <!-- Right actions -->
+  <div class="flex items-center gap-3 ml-4">
+    <button class="text-white/90 hover:text-white p-1.5 rounded hover:bg-[#1567be] transition-colors">
+      <app-icon name="bell" class="w-5 h-5" />
+    </button>
+    <button class="text-white/90 hover:text-white p-1.5 rounded hover:bg-[#1567be] transition-colors">
+      <app-icon name="logout" class="w-5 h-5" />
+    </button>
+  </div>
+</nav>
